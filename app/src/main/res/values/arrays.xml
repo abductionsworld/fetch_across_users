@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme Mode Options -->
+    <string-array name="theme_mode_entries">
+        <item>Follow system</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+
+    <string-array name="theme_mode_values">
+        <item>follow_system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+
+    <!-- Theme Palette Options -->
+    <string-array name="theme_palette_entries">
+        <item>Monochrome</item>
+        <item>Violet</item>
+        <item>Blue</item>
+        <item>Green</item>
+        <item>Orange</item>
+    </string-array>
+
+    <string-array name="theme_palette_values">
+        <item>MONOCHROME</item>
+        <item>VIOLET</item>
+        <item>BLUE</item>
+        <item>GREEN</item>
+        <item>ORANGE</item>
+    </string-array>
+</resources>

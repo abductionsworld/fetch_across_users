@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base default mapped strictly to Monochrome Matte -->
+    <color name="colorPrimary">#2B2D31</color>
+    <color name="colorPrimaryVariant">#1E1F22</color>
+    <color name="colorSecondary">#E3E5E8</color>
+
+    <!-- Specific Palettes -->
+    <color name="mono_primary">#2B2D31</color>
+    <color name="mono_on_primary">#FFFFFF</color>
+    <color name="mono_accent">#E3E5E8</color>
+
+    <color name="purple_primary">#2E176B</color>
+    <color name="purple_on_primary">#FFFFFF</color>
+    <color name="purple_accent">#D6BCFA</color>
+
+    <color name="green_primary">#4E6E58</color>
+    <color name="green_on_primary">#FFFFFF</color>
+    <color name="green_accent">#C2D8C7</color>
+
+    <color name="blue_primary">#4A6984</color>
+    <color name="blue_on_primary">#FFFFFF</color>
+    <color name="blue_accent">#C3D7E8</color>
+
+    <color name="yellow_primary">#B5832E</color>
+    <color name="yellow_on_primary">#FFFFFF</color>
+    <color name="yellow_accent">#F5E2B8</color>
+</resources>

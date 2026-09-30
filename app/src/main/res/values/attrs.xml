@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="appCardBackground" format="color" />
+    <attr name="appCardStroke" format="color" />
+    <attr name="appAccentColor" format="color" />
+    <attr name="appTextSecondary" format="color" />
+</resources>
