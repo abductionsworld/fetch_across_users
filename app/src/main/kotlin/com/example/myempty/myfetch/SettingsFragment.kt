@@ -1,6 +1,7 @@
 package com.example.myempty.myfetch
 
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
@@ -15,7 +16,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
+class SettingsFragment : PreferenceFragmentCompat(),
+    SharedPreferences.OnSharedPreferenceChangeListener {
 
     private enum class ExportType { USER, SYSTEM }
 
@@ -28,35 +30,76 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         uri?.let { exportAppsToJson(it, pendingExportType) }
     }
 
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        currentScreenKey = savedInstanceState?.getString("PREF_SCREEN_KEY") ?: rootKey
-        setPreferencesFromResource(R.xml.preferences, currentScreenKey)
+    override fun onCreatePreferences(
+        savedInstanceState: Bundle?,
+        rootKey: String?
+    ) {
+        currentScreenKey =
+            savedInstanceState?.getString("PREF_SCREEN_KEY") ?: rootKey
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (preferenceScreen?.key == "pref_screen_themes") {
-                    currentScreenKey = null
-                    setPreferencesFromResource(R.xml.preferences, null)
-                } else {
-                    isEnabled = false
-                    requireActivity().onBackPressedDispatcher.onBackPressed()
+        setPreferencesFromResource(R.xml.preferences, currentScreenKey)
+        updateAmoledVisibility()
+
+        requireActivity().onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (preferenceScreen?.key == "pref_screen_themes") {
+                        currentScreenKey = null
+                        setPreferencesFromResource(R.xml.preferences, null)
+                        updateAmoledVisibility()
+                    } else {
+                        isEnabled = false
+                        requireActivity().onBackPressedDispatcher.onBackPressed()
+                    }
                 }
             }
-        })
+        )
 
-        findPreference<SwitchPreferenceCompat>("pref_use_root_over_shizuku")?.setOnPreferenceChangeListener { _, newValue ->
+        findPreference<PaletteSwitchPreference>(
+    "pref_use_root_over_shizuku"
+)?.setOnPreferenceChangeListener { _, newValue ->
             val wantsRoot = newValue as Boolean
+
             if (wantsRoot) {
-                val isRootAvailable = checkRootAccess()
-                if (isRootAvailable) {
-                    Toast.makeText(requireContext(), "Root access granted", Toast.LENGTH_SHORT).show()
+                if (checkRootAccess()) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Root access granted",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     true
                 } else {
-                    Toast.makeText(requireContext(), "Root access denied", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        requireContext(),
+                        "Root access denied",
+                        Toast.LENGTH_LONG
+                    ).show()
                     false
                 }
-            } else true
+            } else {
+                true
+            }
         }
+    }
+
+    private fun updateAmoledVisibility() {
+        val mode = ThemeManager.getMode(requireContext())
+
+        val isDark = when (mode) {
+            ThemeManager.MODE_DARK -> true
+            ThemeManager.MODE_LIGHT -> false
+            else -> {
+                val nightMode = resources.configuration.uiMode and
+                    Configuration.UI_MODE_NIGHT_MASK
+
+                nightMode == Configuration.UI_MODE_NIGHT_YES
+            }
+        }
+
+        findPreference<Preference>(
+            ThemeManager.KEY_OLED_BLACK
+        )?.isVisible = isDark
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -65,54 +108,79 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
-        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+        val timeStamp = SimpleDateFormat(
+            "yyyyMMdd_HHmmss",
+            Locale.US
+        ).format(Date())
 
         when (preference.key) {
             "pref_screen_themes" -> {
                 currentScreenKey = "pref_screen_themes"
-                setPreferencesFromResource(R.xml.preferences, "pref_screen_themes")
+                setPreferencesFromResource(
+                    R.xml.preferences,
+                    "pref_screen_themes"
+                )
+                updateAmoledVisibility()
                 return true
             }
+
             "pref_export_user_apps" -> {
                 pendingExportType = ExportType.USER
-                createJsonDocumentLauncher.launch("user_apps_$timeStamp.json")
+                createJsonDocumentLauncher.launch(
+                    "user_apps_$timeStamp.json"
+                )
                 return true
             }
+
             "pref_export_system_apps" -> {
                 pendingExportType = ExportType.SYSTEM
-                createJsonDocumentLauncher.launch("system_apps_$timeStamp.json")
+                createJsonDocumentLauncher.launch(
+                    "system_apps_$timeStamp.json"
+                )
                 return true
             }
         }
+
         return super.onPreferenceTreeClick(preference)
     }
 
     override fun onResume() {
         super.onResume()
-        preferenceManager.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
+
+        preferenceManager.sharedPreferences
+            ?.registerOnSharedPreferenceChangeListener(this)
+
+        updateAmoledVisibility()
     }
 
     override fun onPause() {
+        preferenceManager.sharedPreferences
+            ?.unregisterOnSharedPreferenceChangeListener(this)
+
         super.onPause()
-        preferenceManager.sharedPreferences?.unregisterOnSharedPreferenceChangeListener(this)
     }
 
-    override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
+    override fun onSharedPreferenceChanged(
+        sharedPreferences: SharedPreferences?,
+        key: String?
+    ) {
         when (key) {
-            "pref_theme_mode", 
-            "pref_theme_palette", 
-            "pref_oled_black", 
-            "pref_classic_radio_ui", 
-            ThemeManager.KEY_DYNAMIC_COLOR, 
-            "dynamic_color_enabled" -> {
-                
+            ThemeManager.KEY_THEME_MODE,
+            ThemeManager.KEY_PALETTE,
+            ThemeManager.KEY_OLED_BLACK,
+            ThemeManager.KEY_DYNAMIC_COLOR,
+            "pref_classic_radio_ui" -> {
+
+                updateAmoledVisibility()
                 ThemeManager.applyThemeMode(requireContext())
 
-                // 180ms delay allows switch animation to finish cleanly before recreation
                 view?.postDelayed({
                     if (isAdded && activity != null) {
                         requireActivity().recreate()
-                        requireActivity().overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+                        requireActivity().overridePendingTransition(
+                            android.R.anim.fade_in,
+                            android.R.anim.fade_out
+                        )
                     }
                 }, 180)
             }
@@ -123,13 +191,20 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         Thread {
             try {
                 val rawData = when (type) {
-                    ExportType.USER -> AppDataRepository.preloadedAppsResult ?: ""
-                    ExportType.SYSTEM -> AppDataRepository.preloadedSystemAppsResult ?: ""
+                    ExportType.USER ->
+                        AppDataRepository.preloadedAppsResult ?: ""
+
+                    ExportType.SYSTEM ->
+                        AppDataRepository.preloadedSystemAppsResult ?: ""
                 }
 
                 if (rawData.isBlank() || rawData.startsWith("ERROR:")) {
                     requireActivity().runOnUiThread {
-                        Toast.makeText(requireContext(), "No apps loaded yet to export", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            requireContext(),
+                            "No apps loaded yet to export",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                     return@Thread
                 }
@@ -138,39 +213,54 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
                 for (line in rawData.lines()) {
                     if (line.isBlank()) continue
+
                     val parts = line.split("|")
-
                     val packageName = parts.getOrNull(0) ?: continue
-                    val appName = parts.getOrNull(1)?.takeIf { it.isNotBlank() } ?: packageName
+                    val appName = parts.getOrNull(1)
+                        ?.takeIf { it.isNotBlank() } ?: packageName
 
-                    val appObj = JSONObject().apply {
+                    appsArray.put(JSONObject().apply {
                         put("name", appName)
                         put("package", packageName)
-                    }
-                    appsArray.put(appObj)
+                    })
                 }
 
                 val exportObject = JSONObject().apply {
-                    put("type", if (type == ExportType.USER) "User Apps" else "System Apps")
+                    put(
+                        "type",
+                        if (type == ExportType.USER) "User Apps"
+                        else "System Apps"
+                    )
                     put("totalCount", appsArray.length())
                     put("apps", appsArray)
                 }
 
-                requireContext().contentResolver.openOutputStream(uri)?.use { outputStream ->
-                    outputStream.write(exportObject.toString(2).toByteArray(Charsets.UTF_8))
-                }
+                requireContext().contentResolver
+                    .openOutputStream(uri)?.use { outputStream ->
+                        outputStream.write(
+                            exportObject.toString(2).toByteArray(Charsets.UTF_8)
+                        )
+                    }
 
                 requireActivity().runOnUiThread {
                     Toast.makeText(
                         requireContext(),
-                        "Exported ${appsArray.length()} ${if (type == ExportType.USER) "User" else "System"} apps",
+                        "Exported ${appsArray.length()} ${
+                            if (type == ExportType.USER) "User" else "System"
+                        } apps",
                         Toast.LENGTH_LONG
                     ).show()
                 }
+
             } catch (e: Exception) {
                 e.printStackTrace()
+
                 requireActivity().runOnUiThread {
-                    Toast.makeText(requireContext(), "Export failed: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        requireContext(),
+                        "Export failed: ${e.localizedMessage}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }.start()
@@ -178,7 +268,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
     private fun checkRootAccess(): Boolean {
         return try {
-            val process = Runtime.getRuntime().exec(arrayOf("su", "-c", "id"))
+            val process = Runtime.getRuntime().exec(
+                arrayOf("su", "-c", "id")
+            )
             process.waitFor() == 0
         } catch (e: Exception) {
             false

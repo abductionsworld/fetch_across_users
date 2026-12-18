@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://android.com">
-    <!-- System-like look when toggled ON -->
-    <item android:state_checked="true" android:color="#AEAEB2" />
-    <!-- System-like look when toggled OFF -->
-    <item android:state_checked="false" android:color="#E5E5EA" />
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ON: selected palette -->
+    <item
+        android:state_checked="true"
+        android:color="?attr/colorPrimary" />
+
+    <!-- OFF: neutral system color -->
+    <item
+        android:color="?android:attr/colorControlNormal" />
+
 </selector>

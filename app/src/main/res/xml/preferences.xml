@@ -6,8 +6,8 @@
     <androidx.preference.PreferenceScreen
         android:key="pref_screen_themes"
         android:title="Appearance"
-        android:summary="App theme, dark mode, and UI style"
-        app:icon="@android:drawable/ic_menu_edit">
+        android:summary="App theme, colors, and UI style"
+        app:icon="@drawable/ic_invert_colors_tinted">
 
         <androidx.preference.ListPreference
             android:key="pref_theme_mode"
@@ -19,42 +19,30 @@
             app:icon="@drawable/ic_invert_colors_tinted"
             app:iconTint="@null" />
 
-        <androidx.preference.SwitchPreferenceCompat
+        <com.example.myempty.myfetch.PaletteSwitchPreference
+            android:key="pref_classic_radio_ui"
+            android:title="Classic Radio buttons"
+            android:summary="Uses native system style"
+            android:defaultValue="false"
+            app:icon="@android:drawable/ic_menu_agenda" />
+            
+             <com.example.myempty.myfetch.PaletteSwitchPreference
             android:key="pref_oled_black"
             android:title="AMOLED Dark Mode"
             android:summary="Use pure black background on OLED screens"
             android:defaultValue="false"
             app:icon="@android:drawable/ic_menu_view" />
 
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="dynamic_color_enabled"
-            android:title="Dynamic color"
-            android:summary="Apply system palette based on your wallpaper (Android 12+)"
-            android:defaultValue="true" />
-
-        <!-- ADDED: Color palette selection (used when Dynamic Color is off) -->
-        <androidx.preference.ListPreference
-            android:key="pref_theme_palette"
-            android:title="Color Accent Palette"
-            android:summary="%s"
-            android:defaultValue="MONOCHROME"
-            android:entries="@array/theme_palette_entries"
-            android:entryValues="@array/theme_palette_values"
-            app:icon="@android:drawable/ic_menu_slideshow" />
-
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="pref_classic_radio_ui"
-            android:title="Classic Radio buttons"
-            android:summary="Uses native system style"
-            android:defaultValue="false"
-            app:icon="@android:drawable/ic_menu_agenda" />
+        <com.example.myempty.myfetch.PaletteSelectorPreference
+            android:key="pref_palette_selector"
+            android:title="Color palette" />
 
     </androidx.preference.PreferenceScreen>
 
     <androidx.preference.PreferenceCategory
         android:title="General Options">
 
-        <androidx.preference.SwitchPreferenceCompat
+        <com.example.myempty.myfetch.PaletteSwitchPreference
             android:key="pref_enable_biometric"
             android:title="Biometric Security"
             android:summary="Require on-device biometric authentication"
@@ -62,21 +50,21 @@
             app:icon="@drawable/ic_fingerprint_tinted"
             app:iconTint="@null" />
 
-        <androidx.preference.SwitchPreferenceCompat
+        <com.example.myempty.myfetch.PaletteSwitchPreference
             android:key="pref_use_root_over_shizuku"
             android:title="Root Access"
             android:summary="Use SU access instead of ADB to connect to the service"
             android:defaultValue="false"
             app:icon="@android:drawable/ic_menu_manage" />
 
-        <androidx.preference.SwitchPreferenceCompat
+        <com.example.myempty.myfetch.PaletteSwitchPreference
             android:key="pref_haptic_feedback"
             android:title="Haptic Feedback"
             android:summary="Vibrate on button clicks and actions"
-            android:defaultValue="true"
+            android:defaultValue="false"
             app:icon="@drawable/ic_haptic_feedback_tinted" />
 
-        <androidx.preference.SwitchPreferenceCompat
+        <com.example.myempty.myfetch.PaletteSwitchPreference
             android:key="pref_focus_mode"
             android:title="Focus Mode"
             android:summary="Open search instantly for packages to install"

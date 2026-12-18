@@ -5,6 +5,7 @@
     <style name="Theme.MyFetch" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowBackground">#333338</item>
         <item name="android:colorBackground">#333338</item>
+        <item name="appCloudTrack">#3A3A40</item>
 
         <!-- Core Colors -->
         <item name="colorPrimary">#E6E6EB</item>
@@ -76,25 +77,35 @@
         <item name="appTextSecondary">#90CAF9</item>
     </style>
 
-    <!-- PALETTE: Matte Yellow -->
-    <style name="Theme.MyFetch.Yellow" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowBackground">#1C1B14</item>
-        <item name="colorPrimary">#FFE082</item>
-        <item name="colorOnPrimary">#2A2400</item>
-        <item name="colorOnBackground">#FFFFFF</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="appCardBackground">#2A281E</item>
-        <item name="appCardStroke">#FFD54F</item>
-        <item name="appAccentColor">#FFE082</item>
-        <item name="appTextSecondary">#FFE082</item>
-    </style>
+    
+<!-- PALETTE: Matte Wheat Yellow - Dark -->
+<style name="Theme.MyFetch.Yellow" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="android:windowBackground">#17150F</item>
+    <item name="colorPrimary">#E8C978</item>
+    <item name="colorOnPrimary">#30230B</item>
+    <item name="colorSecondary">#D6B56D</item>
+    <item name="colorOnSecondary">#30230B</item>
+    <item name="colorControlActivated">#E8C978</item>
+    <item name="colorOnBackground">#F3EBDD</item>
+    <item name="colorOnSurface">#F3EBDD</item>
+    <item name="colorSurface">#1C1911</item>
+    <item name="colorSurfaceContainer">#252116</item>
+    <item name="colorOnSurfaceVariant">#C2B48F</item>
+    <item name="colorOutline">#665A3D</item>
+    <item name="appCardBackground">?attr/colorSurfaceContainer</item>
+    <item name="appCardStroke">?attr/colorOutline</item>
+    <item name="appAccentColor">?attr/colorPrimary</item>
+    <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
+</style>
 
-    <!-- TRUE AMOLED: Pure Pitch Black -->
-    <style name="Theme.MyFetch.Amoled" parent="Theme.MyFetch">
-        <item name="android:windowBackground">#000000</item>
-        <item name="colorSurface">#000000</item>
-        <item name="android:colorBackground">#000000</item>
-        <item name="appCardBackground">#121212</item>
-    </style>
+   <!-- TRUE AMOLED: only overrides surfaces, never palette accents -->
+<style name="ThemeOverlay.MyFetch.Amoled" parent="">
+    <item name="android:windowBackground">#000000</item>
+    <item name="android:colorBackground">#000000</item>
+    <item name="colorSurface">#000000</item>
+    <item name="colorSurfaceContainer">#000000</item>
+    <item name="appCardBackground">#121212</item>
+    <item name="appCardStroke">#242424</item>
+</style>
 
 </resources>

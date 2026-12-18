@@ -148,13 +148,8 @@ class MainActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeManager.applyColorPalette(this)
         ThemeManager.applyThemeMode(this)
-
+        
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val isOledEnabled = prefs.getBoolean("pref_oled_black", false)
-
-        if (isOledEnabled) {
-            setTheme(R.style.Theme_MyFetch_Amoled)
-        }
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -423,8 +418,7 @@ class MainActivity : BaseActivity() {
     private fun fetchCurrentUserRoot() {
         Thread {
             try {
-                val process = Runtime.getRuntime().exec(arrayOf("su", "-c", "am get-current-user"))
-                val currentUserResult = process.inputStream.bufferedReader().use { it.readText() }.trim()
+                val currentUserResult = (android.os.Process.myUid() / 100000).toString()
                 
                 val procUsers = Runtime.getRuntime().exec(arrayOf("su", "-c", "pm list users"))
                 val result = procUsers.inputStream.bufferedReader().use { it.readText() }
@@ -455,7 +449,7 @@ class MainActivity : BaseActivity() {
     private fun fetchCurrentUser(service: IMyFetchService) {
         Thread {
             try {
-                val currentUserResult = service.executeCommand("am get-current-user").trim()
+                val currentUserResult = (android.os.Process.myUid() / 100000).toString()
                 val result = service.executeCommand("pm list users")
                 
                 var currentName = "Unknown"
@@ -502,7 +496,7 @@ class MainActivity : BaseActivity() {
 
         Thread {
             try {
-                val currentUserResult = service.executeCommand("am get-current-user").trim()
+                val currentUserResult = (android.os.Process.myUid() / 100000).toString()
                 val result = service.executeCommand("pm list users")
 
                 // Update UI immediately as soon as user list is ready
@@ -541,8 +535,7 @@ class MainActivity : BaseActivity() {
 
         Thread {
             try {
-                val pUser = Runtime.getRuntime().exec(arrayOf("su", "-c", "am get-current-user"))
-                val currentUserResult = pUser.inputStream.bufferedReader().use { it.readText() }.trim()
+                val currentUserResult = (android.os.Process.myUid() / 100000).toString()
 
                 val pList = Runtime.getRuntime().exec(arrayOf("su", "-c", "pm list users"))
                 val result = pList.inputStream.bufferedReader().use { it.readText() }

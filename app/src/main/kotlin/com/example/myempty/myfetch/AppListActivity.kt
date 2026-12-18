@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.preference.PreferenceManager
 
 class AppListActivity : BaseActivity() {
 
@@ -35,14 +36,8 @@ class AppListActivity : BaseActivity() {
         // 1. Theme configuration
         ThemeManager.applyColorPalette(this)
         ThemeManager.applyThemeMode(this)
-
-        // 2. Read preferences and apply OLED theme
-        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
-        val isOledEnabled = prefs.getBoolean("pref_oled_black", false)
-
-        if (isOledEnabled) {
-            setTheme(R.style.Theme_MyFetch_Amoled)
-        }
+        
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_app_list)

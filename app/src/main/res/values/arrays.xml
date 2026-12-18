@@ -15,18 +15,20 @@
 
     <!-- Theme Palette Options -->
     <string-array name="theme_palette_entries">
-        <item>Monochrome</item>
-        <item>Violet</item>
-        <item>Blue</item>
-        <item>Green</item>
-        <item>Orange</item>
+        <item>Matte Monochrome</item>
+        <item>Vibrant Purple</item>
+        <item>Vibrant Orange</item>
+        <item>Expressive Blue</item>
+        <item>Expressive Green</item>
+        <item>Vibrant Yellow</item>
     </string-array>
 
     <string-array name="theme_palette_values">
         <item>MONOCHROME</item>
-        <item>VIOLET</item>
+        <item>PURPLE</item>
+        <item>ORANGE</item>
         <item>BLUE</item>
         <item>GREEN</item>
-        <item>ORANGE</item>
+        <item>YELLOW</item>
     </string-array>
 </resources>

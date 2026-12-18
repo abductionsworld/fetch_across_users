@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><aml>
+    <file path="/app/build.gradle"/>
+<file path="/app/src/main/res/values/attrs.xml"/>
+    <file path="/app/src/main/res/values-night/themes.xml"/>
+<file path="/app/src/main/res/values/arrays.xml"/>
+    <file path="/app/src/main/kotlin/com/example/myempty/myfetch/ThemeManager.kt"/>
+    <file path="/app/src/main/res/values/themes.xml"/>
+    <file path="/app/src/main/res/values/strings.xml"/>
+    <file path="/app/src/main/res/values/ids.xml"/>
+    <file path="/app/src/main/res/xml/preferences.xml"/>
+    <file path="/app/src/main/kotlin/com/example/myempty/myfetch/SettingsFragment.kt"/>
+<file path="/app/src/main/kotlin/com/example/myempty/myfetch/PaletteSelectorPreference.kt"/>
+    <file path="/app/src/main/res/layout/preference_palette_selector.xml"/>
+    <file path="/app/src/main/kotlin/com/example/myempty/myfetch/PaletteSwitchPreference.kt"/>
+    <file path="/app/src/main/kotlin/com/example/myempty/myfetch/MainActivity.kt"/>
+    <file path="/app/src/main/kotlin/com/example/myempty/myfetch/AppListActivity.kt"/>
+    <file path="/app/src/main/kotlin/com/example/myempty/myfetch/ControlStyle.kt"/>
+    <file path="/app/src/main/res/layout/preference_native_switch.xml"/>
+    <file path="/app/src/main/res/color/switch_track_tint.xml"/>
+</aml>
