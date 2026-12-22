@@ -13,7 +13,6 @@
 
         <activity android:name=".AppListActivity" android:exported="false"/>
 
-        <service android:name=".MyFetchService" android:exported="true"/>
         
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

@@ -17,4 +17,5 @@
     <file path="/app/src/main/kotlin/com/example/myempty/myfetch/ControlStyle.kt"/>
     <file path="/app/src/main/res/layout/preference_native_switch.xml"/>
     <file path="/app/src/main/res/color/switch_track_tint.xml"/>
+<file path="/app/src/main/res/drawable/ic_fingerprint_svg.xml"/>
 </aml>

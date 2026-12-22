@@ -117,6 +117,87 @@
         <item name="appAccentColor">?attr/colorPrimary</item>
         <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
     </style>
+    
+        <!-- PALETTE: Matte Cyan -->
+    <style name="Theme.MyFetch.Cyan" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">#EEF8F9</item>
+        <item name="colorPrimary">#0F766E</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#14B8A6</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorControlActivated">#0F766E</item>
+        <item name="colorOnBackground">#082F2D</item>
+        <item name="colorOnSurface">#082F2D</item>
+        <item name="colorSurface">#EEF8F9</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorOnSurfaceVariant">#2A7B76</item>
+        <item name="colorOutline">#CBE8EA</item>
+        <item name="appCardBackground">?attr/colorSurfaceContainer</item>
+        <item name="appCardStroke">?attr/colorOutline</item>
+        <item name="appAccentColor">?attr/colorPrimary</item>
+        <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- PALETTE: Matte Orange -->
+    <style name="Theme.MyFetch.Orange" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">#FDF4EE</item>
+        <item name="colorPrimary">#C2591C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#D97736</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorControlActivated">#C2591C</item>
+        <item name="colorOnBackground">#2E1608</item>
+        <item name="colorOnSurface">#2E1608</item>
+        <item name="colorSurface">#FDF4EE</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorOnSurfaceVariant">#8C4A24</item>
+        <item name="colorOutline">#F2D5C2</item>
+        <item name="appCardBackground">?attr/colorSurfaceContainer</item>
+        <item name="appCardStroke">?attr/colorOutline</item>
+        <item name="appAccentColor">?attr/colorPrimary</item>
+        <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- PALETTE: Matte Red -->
+    <style name="Theme.MyFetch.Red" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">#FDF1F1</item>
+        <item name="colorPrimary">#B93838</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#D45656</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorControlActivated">#B93838</item>
+        <item name="colorOnBackground">#2D0E0E</item>
+        <item name="colorOnSurface">#2D0E0E</item>
+        <item name="colorSurface">#FDF1F1</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorOnSurfaceVariant">#8A3B3B</item>
+        <item name="colorOutline">#ECCACA</item>
+        <item name="appCardBackground">?attr/colorSurfaceContainer</item>
+        <item name="appCardStroke">?attr/colorOutline</item>
+        <item name="appAccentColor">?attr/colorPrimary</item>
+        <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- PALETTE: Matte Rose -->
+    <style name="Theme.MyFetch.Rose" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">#FCF2F6</item>
+        <item name="colorPrimary">#A8446C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#C9648C</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorControlActivated">#A8446C</item>
+        <item name="colorOnBackground">#2B101B</item>
+        <item name="colorOnSurface">#2B101B</item>
+        <item name="colorSurface">#FCF2F6</item>
+        <item name="colorSurfaceContainer">#FFFFFF</item>
+        <item name="colorOnSurfaceVariant">#823E59</item>
+        <item name="colorOutline">#EBCAD8</item>
+        <item name="appCardBackground">?attr/colorSurfaceContainer</item>
+        <item name="appCardStroke">?attr/colorOutline</item>
+        <item name="appAccentColor">?attr/colorPrimary</item>
+        <item name="appTextSecondary">?attr/colorOnSurfaceVariant</item>
+    </style>
+
 
 </resources>
 

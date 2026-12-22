@@ -30,12 +30,18 @@ class PaletteSelectorPreference @JvmOverloads constructor(
         val background: String
     )
 
-    private val palettes = listOf(
+                private val palettes = listOf(
         Palette("Purple", "PURPLE", "#D6BCFA", "#191224"),
         Palette("Blue", "BLUE", "#70A7FF", "#101B32"),
         Palette("Green", "GREEN", "#55E6A5", "#10251C"),
-        Palette("Yellow", "YELLOW", "#FFE082", "#1C1B14")
+        Palette("Yellow", "YELLOW", "#FFE082", "#1C1B14"),
+        Palette("Cyan", "CYAN", "#5CE1E6", "#0D2326"),
+        Palette("Orange", "ORANGE", "#FFB37A", "#26160D"),
+        Palette("Red", "RED", "#FF8A8A", "#261114"),
+        Palette("Rose", "ROSE", "#F4A6C1", "#26121C")
     )
+
+
 
     private val monochrome = Palette(
         "Monochrome",

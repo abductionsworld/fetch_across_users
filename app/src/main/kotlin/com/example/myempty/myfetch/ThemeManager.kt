@@ -24,22 +24,36 @@ object ThemeManager {
     const val PALETTE_GREEN = "GREEN"
     const val PALETTE_BLUE = "BLUE"
     const val PALETTE_YELLOW = "YELLOW"
+    const val PALETTE_CYAN = "CYAN"
+const val PALETTE_ORANGE = "ORANGE"
+const val PALETTE_RED = "RED"
+const val PALETTE_ROSE = "ROSE"
 
-    val paletteValues = arrayOf(
-        PALETTE_MONOCHROME,
-        PALETTE_PURPLE,
-        PALETTE_BLUE,
-        PALETTE_GREEN,
-        PALETTE_YELLOW
-    )
 
-    val paletteEntries = arrayOf(
-        "Matte Monochrome",
-        "Vibrant Purple",
-        "Expressive Blue",
-        "Expressive Green",
-        "Champagne Gold"
-    )
+   val paletteValues = arrayOf(
+    PALETTE_MONOCHROME,
+    PALETTE_PURPLE,
+    PALETTE_BLUE,
+    PALETTE_GREEN,
+    PALETTE_YELLOW,
+    PALETTE_CYAN,
+    PALETTE_ORANGE,
+    PALETTE_RED,
+    PALETTE_ROSE
+)
+
+val paletteEntries = arrayOf(
+    "Matte Monochrome",
+    "Vibrant Purple",
+    "Expressive Blue",
+    "Expressive Green",
+    "Champagne Gold",
+    "Matte Cyan",
+    "Matte Orange",
+    "Matte Red",
+    "Matte Rose"
+)
+
 
     fun applyThemeMode(context: Context) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
@@ -68,6 +82,10 @@ object ThemeManager {
             PALETTE_GREEN -> R.style.Theme_MyFetch_Green
             PALETTE_BLUE -> R.style.Theme_MyFetch_Blue
             PALETTE_YELLOW -> R.style.Theme_MyFetch_Yellow
+            PALETTE_CYAN -> R.style.Theme_MyFetch_Cyan
+PALETTE_ORANGE -> R.style.Theme_MyFetch_Orange
+PALETTE_RED -> R.style.Theme_MyFetch_Red
+PALETTE_ROSE -> R.style.Theme_MyFetch_Rose
             else -> R.style.Theme_MyFetch
         }
 
