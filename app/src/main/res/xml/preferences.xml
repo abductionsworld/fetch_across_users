@@ -19,21 +19,21 @@
             app:icon="@drawable/ic_invert_colors_tinted"
             app:iconTint="@null" />
 
-        <com.example.myempty.myfetch.PaletteSwitchPreference
+        <com.fetchacross.users.PaletteSwitchPreference
             android:key="pref_classic_radio_ui"
             android:title="Classic Radio buttons"
             android:summary="Uses native system style"
             android:defaultValue="false"
             app:icon="@android:drawable/ic_menu_agenda" />
             
-             <com.example.myempty.myfetch.PaletteSwitchPreference
+             <com.fetchacross.users.PaletteSwitchPreference
             android:key="pref_oled_black"
             android:title="AMOLED Dark Mode"
             android:summary="Use pure black background on OLED screens"
             android:defaultValue="false"
             app:icon="@android:drawable/ic_menu_view" />
 
-        <com.example.myempty.myfetch.PaletteSelectorPreference
+        <com.fetchacross.users.PaletteSelectorPreference
             android:key="pref_palette_selector"
             android:title="Color palette" />
 
@@ -42,7 +42,7 @@
     <androidx.preference.PreferenceCategory
         android:title="General Options">
 
-        <com.example.myempty.myfetch.PaletteSwitchPreference
+        <com.fetchacross.users.PaletteSwitchPreference
             android:key="pref_enable_biometric"
             android:title="Biometric Security"
             android:summary="Require on-device biometric authentication"
@@ -50,21 +50,21 @@
             app:icon="@drawable/ic_fingerprint_tinted"
             app:iconTint="@null" />
 
-        <com.example.myempty.myfetch.PaletteSwitchPreference
+        <com.fetchacross.users.PaletteSwitchPreference
             android:key="pref_use_root_over_shizuku"
             android:title="Root Access"
             android:summary="Use SU access instead of ADB to connect to the service"
             android:defaultValue="false"
             app:icon="@android:drawable/ic_menu_manage" />
 
-        <com.example.myempty.myfetch.PaletteSwitchPreference
+        <com.fetchacross.users.PaletteSwitchPreference
             android:key="pref_haptic_feedback"
             android:title="Haptic Feedback"
             android:summary="Vibrate on button clicks and actions"
             android:defaultValue="false"
             app:icon="@drawable/ic_haptic_feedback_tinted" />
 
-        <com.example.myempty.myfetch.PaletteSwitchPreference
+        <com.fetchacross.users.PaletteSwitchPreference
             android:key="pref_focus_mode"
             android:title="Focus Mode"
             android:summary="Open search instantly for packages to install"

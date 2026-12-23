@@ -1,4 +1,4 @@
-package com.example.myempty.myfetch
+package com.fetchacross.users
 
 import android.content.ComponentName
 import android.content.Intent

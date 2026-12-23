@@ -1,4 +1,4 @@
-package com.example.myempty.myfetch;
+package com.fetchacross.users;
 
 interface IMyFetchService {
     String executeCommand(String command);

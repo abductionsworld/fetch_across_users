@@ -1363,7 +1363,7 @@
         </tasks>
         <android>
           <projectType>application</projectType>
-          <namespace>com.example.myempty.myfetch</namespace>
+          <namespace>com.fetchacross.users</namespace>
           <bootClasspath>
             <item>/data/data/jkas.androidpe/files/home/android-sdk/platforms/android-36/android.jar</item>
           </bootClasspath>

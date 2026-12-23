@@ -1,5 +1,5 @@
 
-package com.example.myempty.myfetch
+package com.fetchacross.users
 
 import android.content.res.ColorStateList
 import android.graphics.PorterDuff

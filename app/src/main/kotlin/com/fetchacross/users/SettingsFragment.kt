@@ -1,4 +1,4 @@
-package com.example.myempty.myfetch
+package com.fetchacross.users
 
 import android.content.SharedPreferences
 import android.content.res.Configuration

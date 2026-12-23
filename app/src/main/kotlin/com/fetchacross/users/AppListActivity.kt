@@ -1,4 +1,4 @@
-package com.example.myempty.myfetch
+package com.fetchacross.users
 
 import android.os.Bundle
 import android.text.Editable

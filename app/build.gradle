@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace 'com.example.myempty.myfetch'
+    namespace 'com.fetchacross.users'
     compileSdk 36
     buildToolsVersion "35.0.1"
     sourceSets {
@@ -15,7 +15,7 @@ android {
 }
 
     defaultConfig {
-        applicationId 'com.example.myempty.myfetch'
+        applicationId 'com.fetchacross.users'
         minSdk 24
         targetSdk 34
         versionCode 1
