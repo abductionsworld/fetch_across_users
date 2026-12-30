@@ -1,0 +1,9 @@
+<p><b>Fetch Across Users</b> is an open-source Android utility for inspecting and managing applications across Android user profiles (such as Work Profile or Private Space) using the Shizuku API.</p>
+<p><b>Features:</b></p>
+<ul>
+<li>Query and view apps installed across different Android user profiles.</li>
+<li>Export app lists to JSON locally.</li>
+<li>Customizable themes and Material 3 interface.</li>
+<li>No root required — powered by Shizuku.</li>
+</ul>
+<p><b>Privacy &amp; Open Source:</b> Runs completely locally on your device with no ads, no analytics, and no Google Play Services. Licensed under the Apache License, Version 2.0.</p>
