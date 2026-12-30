@@ -90,4 +90,19 @@
 
     </androidx.preference.PreferenceCategory>
 
+    <PreferenceCategory android:title="About">
+        <Preference
+            android:key="pref_version"
+            android:title="Version"
+            android:summary="Loading…"
+            android:selectable="false" />
+        <Preference
+            android:key="pref_license"
+            android:title="Open Source Licenses"
+            android:summary="Apache License 2.0 &amp; third-party notices" />
+        <Preference
+            android:key="pref_source"
+            android:title="Source Code"
+            android:summary="github.com/abductionsworld/fetch_across_users" />
+    </PreferenceCategory>
 </androidx.preference.PreferenceScreen>

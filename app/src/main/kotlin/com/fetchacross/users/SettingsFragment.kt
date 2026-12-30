@@ -38,6 +38,7 @@ class SettingsFragment : PreferenceFragmentCompat(),
             savedInstanceState?.getString("PREF_SCREEN_KEY") ?: rootKey
 
         setPreferencesFromResource(R.xml.preferences, currentScreenKey)
+        setupAboutPreferences()
         updateAmoledVisibility()
 
         requireActivity().onBackPressedDispatcher.addCallback(
@@ -48,6 +49,7 @@ class SettingsFragment : PreferenceFragmentCompat(),
                         currentScreenKey = null
                         setPreferencesFromResource(R.xml.preferences, null)
                         updateAmoledVisibility()
+                        setupAboutPreferences()
                     } else {
                         isEnabled = false
                         requireActivity().onBackPressedDispatcher.onBackPressed()
@@ -274,6 +276,49 @@ class SettingsFragment : PreferenceFragmentCompat(),
             process.waitFor() == 0
         } catch (e: Exception) {
             false
+        }
+    }
+
+    private fun openUrl(url: String) {
+        try {
+            startActivity(
+                android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse(url)
+                )
+            )
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "No browser found to open link", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun setupAboutPreferences() {
+        val ctx = requireContext()
+        val pInfo = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+        findPreference<Preference>("pref_version")?.summary =
+            "v${pInfo.versionName} (${ctx.packageName})"
+
+        findPreference<Preference>("pref_license")?.setOnPreferenceClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle("Open Source Licenses")
+                .setMessage(
+                    "Fetch Across Users is licensed under the Apache License, Version 2.0.\n\n" +
+                        "Third-party libraries:\n" +
+                        "• AndroidX (Core KTX, AppCompat, ConstraintLayout, Preference KTX, Biometric) — Apache-2.0\n" +
+                        "• Material Components for Android — Apache-2.0\n" +
+                        "• Shizuku API & Provider — Apache-2.0"
+                )
+                .setPositiveButton("OK", null)
+                .setNeutralButton("View Full License") { _, _ ->
+                    openUrl("https://www.apache.org/licenses/LICENSE-2.0")
+                }
+                .show()
+            true
+        }
+
+        findPreference<Preference>("pref_source")?.setOnPreferenceClickListener {
+            openUrl("https://github.com/abductionsworld/fetch_across_users")
+            true
         }
     }
 }
